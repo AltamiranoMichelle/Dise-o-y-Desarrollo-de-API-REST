@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: lab1_db
+    environment:
+      POSTGRES_DB: AleTW_db
+      POSTGRES_USER: Ale_music
+      POSTGRES_PASSWORD: TheWarning
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U Ale_music -d AleTW_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
